@@ -88,6 +88,9 @@ type CmtLogQuery struct {
 }
 
 // ExportRepo 导出任务仓储。
+//
+// 表里只有 file_name，不存完整路径；路径由 EXPORTS_DIR + FileName 推导，
+// 因此 UpdateStatus 不再接收 path 参数。
 type ExportRepo interface {
 	Create(ctx context.Context, in *models.ExportTask) (models.ExportTask, error)
 	Get(ctx context.Context, id string) (models.ExportTask, error)
