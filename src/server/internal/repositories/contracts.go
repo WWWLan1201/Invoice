@@ -91,7 +91,7 @@ type CmtLogQuery struct {
 type ExportRepo interface {
 	Create(ctx context.Context, in *models.ExportTask) (models.ExportTask, error)
 	Get(ctx context.Context, id string) (models.ExportTask, error)
-	UpdateStatus(ctx context.Context, id string, status string, errMsg string, filePath string) error
+	UpdateStatus(ctx context.Context, id string, status string, errMsg string) error
 	SetProgress(ctx context.Context, id string, processed int, total int) error
 	ListPending(ctx context.Context) ([]models.ExportTask, error)
 }
